@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sree Vikashini S — Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0a0a0f;
+  --paper:#f5f2eb;
+  --cream:#ede9df;
+  --gold:#c9a84c;
+  --gold-light:#e8d5a3;
+  --teal:#1a6b5a;
+  --teal-light:#e4f0ed;
+  --red:#c0392b;
+  --muted:#7a7568;
+  --border:#d4cec2;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1000;opacity:.4;
+}
+
+/* ── HEADER / HERO ── */
+header{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  overflow:hidden;
+}
+.hero-left{
+  background:var(--ink);
+  padding:4rem 3rem 4rem 4rem;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  overflow:hidden;
+}
+.hero-left::after{
+  content:'';
+  position:absolute;bottom:-80px;right:-80px;
+  width:300px;height:300px;
+  border-radius:50%;
+  border:1px solid rgba(201,168,76,0.2);
+}
+.hero-left::before{
+  content:'';
+  position:absolute;top:60px;left:-40px;
+  width:180px;height:180px;
+  border-radius:50%;
+  border:1px solid rgba(201,168,76,0.1);
+}
+.nav-mark{
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  color:var(--gold);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  opacity:.8;
+}
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,6vw,5.5rem);
+  font-weight:900;
+  color:var(--paper);
+  line-height:1;
+  letter-spacing:-.02em;
+}
+.hero-name span{
+  color:var(--gold);
+  font-style:italic;
+}
+.hero-tagline{
+  font-size:13px;
+  color:rgba(245,242,235,0.5);
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  margin-top:1rem;
+  font-weight:400;
+}
+.hero-summary{
+  font-size:15px;
+  line-height:1.8;
+  color:rgba(245,242,235,0.7);
+  max-width:380px;
+  border-left:2px solid var(--gold);
+  padding-left:1.25rem;
+  margin-top:2rem;
+}
+.hero-contact{
+  display:flex;flex-direction:column;gap:8px;
+  margin-top:auto;
+}
+.contact-item{
+  display:flex;align-items:center;gap:10px;
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  color:rgba(245,242,235,0.5);
+  text-decoration:none;
+  transition:color .2s;
+}
+.contact-item:hover{color:var(--gold);}
+.contact-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;
+}
+.hero-right{
+  background:var(--cream);
+  padding:4rem 4rem 4rem 3rem;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  position:relative;
+}
+.hero-right::before{
+  content:'ECE → IT';
+  position:absolute;
+  top:3rem;right:3rem;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:.2em;
+  color:var(--muted);
+  text-transform:uppercase;
+  border:1px solid var(--border);
+  padding:4px 10px;
+  border-radius:2px;
+}
+.cgpa-display{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(4rem,8vw,7rem);
+  font-weight:900;
+  color:var(--ink);
+  line-height:1;
+}
+.cgpa-display sup{
+  font-size:30%;
+  vertical-align:super;
+  color:var(--muted);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+}
+.cgpa-label{
+  font-size:12px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:.5rem;
+}
+.stats-row{
+  display:flex;gap:2rem;
+  margin-top:2.5rem;
+  padding-top:2rem;
+  border-top:1px solid var(--border);
+}
+.stat-item .num{
+  font-family:'Playfair Display',serif;
+  font-size:2.5rem;
+  font-weight:700;
+  color:var(--teal);
+}
+.stat-item .lbl{
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:2px;
+}
+.scroll-cue{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
+  animation:bounce 2s infinite;
+}
+.scroll-cue svg{margin-top:4px;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ── SECTION BASE ── */
+section{padding:6rem 0;position:relative;}
+.container{max-width:1200px;margin:0 auto;padding:0 4rem;}
+.section-eyebrow{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:1rem;
+  display:flex;align-items:center;gap:12px;
+}
+.section-eyebrow::after{
+  content:'';flex:1;max-width:60px;
+  height:1px;background:var(--gold);opacity:.4;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-.02em;
+}
+
+/* ── SKILLS ── */
+.skills-section{background:var(--ink);color:var(--paper);}
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1px;
+  border:1px solid rgba(255,255,255,0.06);
+  margin-top:3rem;
+}
+.skill-cell{
+  padding:2rem;
+  border:1px solid rgba(255,255,255,0.06);
+  position:relative;
+  overflow:hidden;
+  transition:background .3s;
+}
+.skill-cell:hover{background:rgba(201,168,76,0.06);}
+.skill-cell::before{
+  content:'';
+  position:absolute;top:0;left:0;
+  width:3px;height:0;
+  background:var(--gold);
+  transition:height .3s;
+}
+.skill-cell:hover::before{height:100%;}
+.skill-category{
+  font-family:'DM Mono',monospace;
+  font-size:9px;letter-spacing:.25em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:1rem;
+}
+.skill-items{display:flex;flex-wrap:wrap;gap:6px;}
+.skill-tag{
+  font-size:12px;
+  padding:4px 10px;
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:2px;
+  color:rgba(245,242,235,0.7);
+  transition:all .2s;
+}
+.skill-tag:hover{
+  border-color:var(--gold);
+  color:var(--gold);
+}
+.skill-tag.highlight{
+  background:rgba(201,168,76,0.15);
+  border-color:rgba(201,168,76,0.3);
+  color:var(--gold-light);
+}
+
+/* ── PROJECTS ── */
+.projects-section{background:var(--paper);}
+.projects-list{margin-top:3rem;display:flex;flex-direction:column;gap:0;}
+.project-item{
+  display:grid;
+  grid-template-columns:80px 1fr auto;
+  gap:2rem;
+  align-items:start;
+  padding:2.5rem 0;
+  border-bottom:1px solid var(--border);
+  transition:all .2s;
+  cursor:default;
+}
+.project-item:hover .project-num{color:var(--gold);}
+.project-item:hover .project-arrow{transform:rotate(-45deg);color:var(--gold);}
+.project-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;font-weight:700;
+  color:var(--border);
+  line-height:1;
+  transition:color .3s;
+}
+.project-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:700;
+  line-height:1.3;
+  margin-bottom:.75rem;
+}
+.project-desc{
+  font-size:14px;line-height:1.8;
+  color:var(--muted);max-width:560px;
+}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem;}
+.project-tag{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:3px 8px;
+  background:var(--teal-light);
+  color:var(--teal);
+  border-radius:2px;
+}
+.project-arrow{
+  font-size:1.5rem;color:var(--border);
+  transition:all .3s;
+  margin-top:.5rem;
+}
+
+/* ── EDUCATION ── */
+.education-section{background:var(--cream);}
+.edu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;
+  margin-top:3rem;
+}
+.edu-card{
+  background:var(--paper);
+  border:1px solid var(--border);
+  padding:2rem;
+  position:relative;
+  overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.edu-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(10,10,15,.08);
+}
+.edu-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:3px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.edu-card:hover::after{transform:scaleX(1);}
+.edu-degree{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:700;
+  line-height:1.3;margin-bottom:.5rem;
+}
+.edu-school{font-size:13px;color:var(--muted);margin-bottom:1rem;}
+.edu-score{
+  font-family:'DM Mono',monospace;
+  font-size:1.5rem;font-weight:500;
+  color:var(--teal);
+}
+.edu-year{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.15em;
+  color:var(--muted);margin-top:.25rem;
+}
+
+/* ── EXPERIENCE ── */
+.experience-section{background:var(--paper);}
+.exp-block{
+  margin-top:3rem;
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:4rem;
+}
+.exp-left{position:sticky;top:2rem;align-self:start;}
+.exp-badge{
+  display:inline-block;
+  background:var(--ink);
+  color:var(--gold);
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;
+  padding:6px 14px;
+  margin-bottom:1rem;
+}
+.exp-company{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;
+}
+.exp-role{font-size:13px;color:var(--muted);margin-top:.5rem;}
+.exp-points{list-style:none;display:flex;flex-direction:column;gap:1.25rem;}
+.exp-points li{
+  display:flex;gap:1rem;
+  font-size:14px;line-height:1.8;color:var(--muted);
+}
+.exp-points li::before{
+  content:'→';
+  color:var(--gold);font-weight:500;flex-shrink:0;
+  margin-top:2px;
+}
+
+/* ── ACHIEVEMENTS ── */
+.achievements-section{background:var(--ink);}
+.ach-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.ach-card{
+  border:1px solid rgba(255,255,255,0.08);
+  padding:2rem;
+  position:relative;overflow:hidden;
+  transition:border-color .3s;
+}
+.ach-card:hover{border-color:rgba(201,168,76,0.4);}
+.ach-icon{font-size:2rem;margin-bottom:1rem;}
+.ach-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;color:var(--paper);
+  font-weight:700;margin-bottom:.5rem;
+}
+.ach-desc{font-size:13px;color:rgba(245,242,235,0.5);line-height:1.7;}
+.ach-card.featured{
+  background:rgba(201,168,76,0.08);
+  border-color:rgba(201,168,76,0.3);
+}
+.ach-card.featured .ach-title{color:var(--gold);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:3rem 4rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;color:var(--paper);font-weight:700;
+}
+.footer-links{display:flex;gap:2rem;}
+.footer-link{
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(245,242,235,0.4);
+  text-decoration:none;transition:color .2s;
+}
+.footer-link:hover{color:var(--gold);}
+.footer-copy{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:rgba(245,242,235,0.2);letter-spacing:.1em;
+}
+
+/* ── ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  header{grid-template-columns:1fr;}
+  .hero-right{padding:3rem 2rem;}
+  .hero-left{padding:3rem 2rem;}
+  .container{padding:0 1.5rem;}
+  .exp-block{grid-template-columns:1fr;}
+  .exp-left{position:static;}
+  .project-item{grid-template-columns:50px 1fr;}
+  .project-arrow{display:none;}
+  footer{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<header>
+  <div class="hero-left">
+    <div class="nav-mark">Portfolio · 2026</div>
+    <div>
+      <h1 class="hero-name">Sree<br/><span>Vikashini</span><br/>S.</h1>
+      <p class="hero-tagline">ECE Graduate · Aspiring Software Developer</p>
+      <p class="hero-summary">
+        Building at the intersection of hardware intelligence and software — from Arduino IoT systems to cloud-integrated web applications. Ready to bring fresh eyes and a sharp mind to your engineering team.
+      </p>
+    </div>
+    <div class="hero-contact">
+      <a href="tel:+918428627114" class="contact-item"><span class="contact-dot"></span>+91 84286 27114</a>
+      <a href="mailto:sreevikashini2005@gmail.com" class="contact-item"><span class="contact-dot"></span>sreevikashini2005@gmail.com</a>
+      <a href="https://www.linkedin.com/in/sree-vikashini-s-142a34294" target="_blank" class="contact-item"><span class="contact-dot"></span>linkedin.com/in/sree-vikashini-s</a>
+      <a class="contact-item"><span class="contact-dot"></span>Tirupur, Tamil Nadu</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div>
+      <p class="cgpa-label">Academic Performance</p>
+      <div class="cgpa-display">8.45<sup>/10</sup></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="num">3</div><div class="lbl">Live Projects</div></div>
+      <div class="stat-item"><div class="num">2</div><div class="lbl">Paper Awards</div></div>
+      <div class="stat-item"><div class="num">2</div><div class="lbl">Languages</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    Scroll
+    <svg width="12" height="16" viewBox="0 0 12 16" fill="none"><path d="M6 1v14M1 10l5 5 5-5" stroke="#7a7568" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</header>
+
+<!-- ══ SKILLS ══ -->
+<section class="skills-section">
+  <div class="container">
+    <div class="section-eyebrow reveal">Technical Arsenal</div>
+    <h2 class="section-title reveal" style="color:var(--paper)">What I bring<br/>to the table</h2>
+    <div class="skills-grid">
+      <div class="skill-cell reveal">
+        <div class="skill-category">Languages</div>
+        <div class="skill-items">
+          <span class="skill-tag highlight">Java (OOP)</span>
+          <span class="skill-tag">C (Basic)</span>
+          <span class="skill-tag">Python (Basic)</span>
+        </div>
+      </div>
+      <div class="skill-cell reveal">
+        <div class="skill-category">Web Technologies</div>
+        <div class="skill-items">
+          <span class="skill-tag highlight">HTML5</span>
+          <span class="skill-tag highlight">CSS3</span>
+          <span class="skill-tag highlight">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-cell reveal">
+        <div class="skill-category">Database</div>
+        <div class="skill-items">
+          <span class="skill-tag highlight">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-cell reveal">
+        <div class="skill-category">Tools & Platforms</div>
+        <div class="skill-items">
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">Eclipse</span>
+          <span class="skill-tag highlight">Git / GitHub</span>
+          <span class="skill-tag">Arduino IDE</span>
+        </div>
+      </div>
+      <div class="skill-cell reveal">
+        <div class="skill-category">Methodologies</div>
+        <div class="skill-items">
+          <span class="skill-tag highlight">SDLC</span>
+          <span class="skill-tag highlight">Agile / Scrum</span>
+          <span class="skill-tag">OOP Principles</span>
+          <span class="skill-tag">DSA (Learning)</span>
+        </div>
+      </div>
+      <div class="skill-cell reveal">
+        <div class="skill-category">Hardware & Core</div>
+        <div class="skill-items">
+          <span class="skill-tag highlight">Arduino / IoT</span>
+          <span class="skill-tag">MATLAB</span>
+          <span class="skill-tag">Cadence</span>
+          <span class="skill-tag">Cloud (ThingSpeak)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══ -->
+<section class="projects-section">
+  <div class="container">
+    <div class="section-eyebrow reveal">Selected Work</div>
+    <h2 class="section-title reveal">Projects that<br/>prove the point</h2>
+    <div class="projects-list">
+
+      <div class="project-item reveal">
+        <div class="project-num">01</div>
+        <div>
+          <h3 class="project-title">Self-Powered Smart Footwear<br/>for Real-Time Health Monitoring</h3>
+          <p class="project-desc">IoT-powered wearable that tracks heart rate and SpO₂ levels for sports performance. Embedded sensors feed live data to ThingSpeak cloud platform for real-time visualization and remote monitoring — a complete hardware-to-cloud pipeline built from scratch.</p>
+          <div class="project-tags">
+            <span class="project-tag">IoT</span>
+            <span class="project-tag">Cloud (ThingSpeak)</span>
+            <span class="project-tag">Embedded Systems</span>
+            <span class="project-tag">Real-time Data</span>
+            <span class="project-tag">Health Tech</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </div>
+
+      <div class="project-item reveal">
+        <div class="project-num">02</div>
+        <div>
+          <h3 class="project-title">Underground Cable Fault<br/>Distance Detection</h3>
+          <p class="project-desc">Arduino-based fault detection system that pinpoints underground cable faults with precision. Microcontroller programming automates what was previously a manual and time-consuming process — cutting maintenance time significantly.</p>
+          <div class="project-tags">
+            <span class="project-tag">Arduino</span>
+            <span class="project-tag">Microcontroller</span>
+            <span class="project-tag">Automation</span>
+            <span class="project-tag">OOP</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </div>
+
+      <div class="project-item reveal">
+        <div class="project-num">03</div>
+        <div>
+          <h3 class="project-title">To-Do List<br/>Web Application</h3>
+          <p class="project-desc">Full-featured task management app built with vanilla HTML, CSS, and JavaScript. Supports add, delete, and prioritize workflows. Developed following SDLC principles with version control via Git/GitHub throughout the build cycle.</p>
+          <div class="project-tags">
+            <span class="project-tag">HTML / CSS / JS</span>
+            <span class="project-tag">Git / GitHub</span>
+            <span class="project-tag">SDLC</span>
+            <span class="project-tag">UI/UX</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ EDUCATION ══ -->
+<section class="education-section">
+  <div class="container">
+    <div class="section-eyebrow reveal">Academic Background</div>
+    <h2 class="section-title reveal">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-degree">B.E. Electronics & Communication Engineering</div>
+        <div class="edu-school">Velalar College of Engineering and Technology</div>
+        <div class="edu-score">8.45 CGPA</div>
+        <div class="edu-year">2022 — 2026 · Present</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree">Higher Secondary Certificate (HSC)</div>
+        <div class="edu-school">Vidhyaa Vikas Matric. Hr. Sec. School</div>
+        <div class="edu-score">81.33%</div>
+        <div class="edu-year">2022</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree">Secondary School Leaving Certificate (SSLC)</div>
+        <div class="edu-school">Vidhyaa Vikas Matric. Hr. Sec. School</div>
+        <div class="edu-score">87%</div>
+        <div class="edu-year">2020</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INTERNSHIP ══ -->
+<section class="experience-section">
+  <div class="container">
+    <div class="section-eyebrow reveal">Experience</div>
+    <h2 class="section-title reveal">Where I've<br/>been trained</h2>
+    <div class="exp-block">
+      <div class="exp-left reveal">
+        <div class="exp-badge">Internship</div>
+        <div class="exp-company">FacePrep</div>
+        <div class="exp-role">Aptitude & Coding Training Program</div>
+      </div>
+      <ul class="exp-points reveal">
+        <li>Practiced Data Structures & Algorithms (DSA) through structured daily problem-solving sessions and competitive coding challenges.</li>
+        <li>Strengthened core programming skills in Java and logical thinking through real-world coding exercises and weekly assessments.</li>
+        <li>Completed mock interview simulations that mirror actual MNC hiring processes, improving communication and technical articulation.</li>
+        <li>Gained practical understanding of SDLC concepts and Agile team-based workflows through collaborative exercises.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACHIEVEMENTS ══ -->
+<section class="achievements-section">
+  <div class="container">
+    <div class="section-eyebrow reveal" style="color:var(--gold)">Recognition</div>
+    <h2 class="section-title reveal" style="color:var(--paper)">Achievements &<br/>Activities</h2>
+    <div class="ach-grid">
+      <div class="ach-card featured reveal">
+        <div class="ach-icon">🏆</div>
+        <div class="ach-title">1st Prize — Paper Presentation</div>
+        <div class="ach-desc">Won first place at Nandha College of Engineering for the paper "Transforming Waste into Valuable Technologies".</div>
+      </div>
+      <div class="ach-card reveal">
+        <div class="ach-icon">📄</div>
+        <div class="ach-title">Paper Presentation — Cloud Computing</div>
+        <div class="ach-desc">Presented a research paper on Cloud Computing at SNS College of Technology.</div>
+      </div>
+      <div class="ach-card reveal">
+        <div class="ach-icon">⚡</div>
+        <div class="ach-title">Workshop — 5G Batteries</div>
+        <div class="ach-desc">Attended a specialized workshop on 5G Battery technology at Kongu Engineering College.</div>
+      </div>
+      <div class="ach-card reveal">
+        <div class="ach-icon">🔋</div>
+        <div class="ach-title">Hands-on Training</div>
+        <div class="ach-desc">Completed hands-on technical training on Lithium-Ion Battery Power Bank design and assembly.</div>
+      </div>
+    </div>
+    <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.06);display:flex;gap:3rem;flex-wrap:wrap;" class="reveal">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;">Languages</div>
+        <div style="color:rgba(245,242,235,0.7);font-size:14px;">English (Proficient) &nbsp;·&nbsp; Tamil (Fluent)</div>
+      </div>
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;">Location</div>
+        <div style="color:rgba(245,242,235,0.7);font-size:14px;">Tirupur, Tamil Nadu — open to relocation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div>
+    <div class="footer-name">Sree Vikashini S.</div>
+    <div class="footer-copy" style="margin-top:.5rem">Available for fresher roles · 2026</div>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:sreevikashini2005@gmail.com" class="footer-link">Email</a>
+    <a href="https://www.linkedin.com/in/sree-vikashini-s-142a34294" target="_blank" class="footer-link">LinkedIn</a>
+    <a href="tel:+918428627114" class="footer-link">Call</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');}
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Stagger children
+document.querySelectorAll('.skills-grid .skill-cell, .ach-grid .ach-card, .edu-grid .edu-card').forEach((el,i)=>{
+  el.style.transitionDelay = `${i*0.07}s`;
+});
+</script>
+</body>
+</html>
